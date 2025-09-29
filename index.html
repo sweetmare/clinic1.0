@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perioperative Drug Management</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #fafafa; color: #333; }
+    header { background: #007acc; color: white; padding: 1.5rem; text-align: center; }
+    header h1 { margin: 0; font-size: 1.8rem; }
+    header p { margin: 0.3rem 0 0; font-size: 1rem; }
+    #search { width: 90%; max-width: 400px; margin: 1rem auto; display: block; padding: 0.6rem; border: 1px solid #ccc; border-radius: 5px; font-size: 1rem; }
+    .container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; padding: 1rem; }
+    .card { background: white; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); padding: 1rem; transition: 0.2s; }
+    .card:hover { transform: translateY(-3px); }
+    .card h2 { margin: 0 0 0.5rem; font-size: 1.2rem; color: #007acc; }
+    .card table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    .card th, .card td { border: 1px solid #ddd; padding: 6px 8px; text-align: center; vertical-align: middle; }
+    .drug-img { width: 35px; height: auto; border-radius: 4px; }
+    .tooltip { position: relative; display: inline-block; cursor: help; color: #007acc; font-weight: bold; }
+    .tooltip .tooltiptext { visibility: hidden; width: 200px; background-color: #333; color: #fff; text-align: left; padding: 8px; border-radius: 5px; position: absolute; z-index: 1; bottom: 125%; left: 50%; transform: translateX(-50%); opacity: 0; transition: opacity 0.3s; font-size: 0.8rem; }
+    .tooltip:hover .tooltiptext { visibility: visible; opacity: 1; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Perioperative Drug Management</h1>
+    <p>When to stop and resume medications around surgery</p>
+  </header>
+  <input type="text" id="search" placeholder="Search for a drug...">
+  <div class="container" id="drugList">
+    <!-- Anticoagulants -->
+    <div class="card">
+      <h2>Anticoagulants</h2>
+      <table>
+        <tr><th>Image</th><th>Drug</th><th>Stop</th><th>Resume</th></tr>
+        <tr><td><img src="images/clopidogrel.jpg" class="drug-img"></td><td>Clopidogrel</td><td>5–7 days</td><td>24h</td></tr>
+        <tr><td><img src="images/ticagrelor.jpg" class="drug-img"></td><td>Ticagrelor</td><td>5 days</td><td>24h</td></tr>
+        <tr><td><img src="images/doac.jpg" class="drug-img"></td><td>DOACs</td><td>24–48h</td><td>24–48h</td></tr>
+        <tr><td><img src="images/warfarin.jpg" class="drug-img"></td><td>Warfarin <span class="tooltip">ℹ️<span class="tooltiptext">Check INR 2 days pre-op. Target INR &lt; 1.5. Give vitamin K if &gt;1.5.</span></span></td><td>5 days</td><td>12–24h</td></tr>
+        <tr><td><img src="images/aspirin.jpg" class="drug-img"></td><td>Aspirin</td><td>Prophylactic: continue<br>Therapeutic: 7–10 days</td><td>—</td></tr>
+      </table>
+    </div>
+    <!-- Psychiatric -->
+    <div class="card">
+      <h2>Psychiatric</h2>
+      <table>
+        <tr><th>Image</th><th>Drug</th><th>Stop</th><th>Resume</th></tr>
+        <tr><td><img src="images/benzodiazepine.jpg" class="drug-img"></td><td>Benzodiazepines</td><td>Do not hold</td><td>—</td></tr>
+        <tr><td><img src="images/mao.jpg" class="drug-img"></td><td>MAO inhibitors</td><td>2 weeks</td><td>—</td></tr>
+        <tr><td><img src="images/ssri.jpg" class="drug-img"></td><td>SSRIs / SNRIs</td><td>Do not hold</td><td>—</td></tr>
+        <tr><td><img src="images/lithium.jpg" class="drug-img"></td><td>Lithium <span class="tooltip">ℹ️<span class="tooltiptext">Resume only when renal function and fluid status are stable.</span></span></td><td>24–48h</td><td>Post-op</td></tr>
+      </table>
+    </div>
+    <!-- Antihypertensives -->
+    <div class="card">
+      <h2>Antihypertensives</h2>
+      <table>
+        <tr><th>Image</th><th>Drug</th><th>Stop</th><th>Resume</th></tr>
+        <tr><td><img src="images/acei.jpg" class="drug-img"></td><td>ACE inhibitors</td><td>1 day</td><td>—</td></tr>
+        <tr><td><img src="images/arb.jpg" class="drug-img"></td><td>ARBs</td><td>1 day</td><td>—</td></tr>
+        <tr><td><img src="images/beta.jpg" class="drug-img"></td><td>Beta blockers</td><td>Do not hold</td><td>—</td></tr>
+        <tr><td><img src="images/statin.jpg" class="drug-img"></td><td>Statins</td><td>Do not hold</td><td>—</td></tr>
+      </table>
+    </div>
+    <!-- Diabetes -->
+    <div class="card">
+      <h2>Diabetes</h2>
+      <table>
+        <tr><th>Image</th><th>Drug</th><th>Stop</th><th>Resume</th></tr>
+        <tr><td><img src="images/insulin.jpg" class="drug-img"></td><td>Insulin</td><td>Long-acting: full dose day before<br>Day of: 50–80%</td><td>Post-op</td></tr>
+        <tr><td><img src="images/metformin.jpg" class="drug-img"></td><td>Metformin <span class="tooltip">ℹ️<span class="tooltiptext">Resume after 48h if renal function stable.</span></span></td><td>Day of surgery</td><td>48h</td></tr>
+      </table>
+    </div>
+  </div>
+  <script>
+    const search = document.getElementById('search');
+    const cards = document.querySelectorAll('.card');
+    search.addEventListener('input', function() {
+      const term = this.value.toLowerCase();
+      cards.forEach(card => {
+        if (card.innerText.toLowerCase().includes(term)) { card.style.display = ''; }
+        else { card.style.display = 'none'; }
+      });
+    });
+  </script>
+</body>
+</html>
